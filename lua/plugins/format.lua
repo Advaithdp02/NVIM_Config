@@ -12,6 +12,7 @@ return {
 					typescript = { "prettier" },
 					css = { "prettier" },
 					json = { "prettier" },
+					yaml = { "prettier" },
 					go = { "gofumpt" },
 					-- Lua
 					lua = { "stylua" },
@@ -40,6 +41,8 @@ return {
 				python = { "ruff" },
 				javascript = { "eslint_d" },
 				typescript = { "eslint_d" },
+				dockerfile = { "hadolint" },
+				yaml = { "yamllint" },
 			}
 
 			vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {

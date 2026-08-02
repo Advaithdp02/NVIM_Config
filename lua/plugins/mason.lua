@@ -19,6 +19,8 @@ return {
 					"gopls",
 					"cssls",
 					"jsonls",
+					"dockerls",
+					"yamlls",
 				},
 			})
 		end,
@@ -43,6 +45,10 @@ return {
 
 					-- Go
 					"gofumpt",
+
+					-- Docker
+					"hadolint",
+					"yamllint",
 				},
 			})
 		end,

@@ -69,6 +69,21 @@ return {
 			vim.lsp.config("jsonls", {
 				capabilities = caps,
 			})
+			-- 🔹 Docker
+			vim.lsp.config("dockerls", {
+				capabilities = caps,
+			})
+
+			-- 🔹 YAML (docker-compose)
+			vim.lsp.config("yamlls", {
+				capabilities = caps,
+				settings = {
+					yaml = {
+						format = { enable = true },
+					},
+				},
+			})
+
 			-- 🔹 Go
 			vim.lsp.config("gopls", {
 				capabilities = caps,
@@ -93,6 +108,8 @@ return {
 			vim.lsp.enable("cssls")
 			vim.lsp.enable("jsonls")
 			vim.lsp.enable("gopls")
+			vim.lsp.enable("dockerls")
+			vim.lsp.enable("yamlls")
 		end,
 	},
 }
