@@ -3,7 +3,8 @@ return {
   cmd = "Glow",
   ft = { "markdown" },
   keys = {
-    { "<leader>mp", "<cmd>Glow<cr>", desc = "Markdown Preview", ft = "markdown" },
+    { "<leader>md", "<cmd>Glow<cr>", desc = "Glow markdown preview" },
+    { "<leader>mp", "<cmd>Glow<cr>", desc = "Glow markdown preview" },
   },
   config = true,
 }

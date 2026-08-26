@@ -2,12 +2,11 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     event = "BufReadPre",
-    opts = function(_, opts)
-      local gs = require("gitsigns")
-
-      opts.on_attach = function(buffer)
+    opts = {
+      on_attach = function(bufnr)
+        local gs = require("gitsigns")
         local map = function(mode, l, r, desc)
-          vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
+          vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
         end
 
         map("n", "]h", gs.next_hunk, "Next Hunk")
@@ -15,9 +14,7 @@ return {
         map("n", "<leader>hs", gs.stage_hunk, "Stage Hunk")
         map("n", "<leader>hr", gs.reset_hunk, "Reset Hunk")
         map("n", "<leader>hp", gs.preview_hunk, "Preview Hunk")
-      end
-
-      return opts
-    end,
+      end,
+    },
   },
 }

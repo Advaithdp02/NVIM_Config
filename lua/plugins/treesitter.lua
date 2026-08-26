@@ -1,30 +1,21 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
-    build = ":TSUpdate",
-    main = "nvim-treesitter.configs",
+    lazy = false,
+    config = function()
+      require("nvim-treesitter").setup({})
 
-    opts = {
-      ensure_installed = {
-        "python", "bash", "c", "diff", "html",
-        "lua", "luadoc", "markdown", "markdown_inline",
-        "query", "vim", "vimdoc"
-      },
-
-      auto_install = true,
-
-      highlight = {
-        enable = true,
-
-        -- 🔥 IMPORTANT FIX
-        additional_vim_regex_highlighting = false,
-      },
-
-      -- ⚠️ Disable indent for now (0.12 issue sometimes)
-      indent = {
-        enable = false,
-      },
-    },
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = {
+          "python", "bash", "c", "diff", "html",
+          "lua", "luadoc", "markdown", "markdown_inline",
+          "query", "vim", "vimdoc", "javascript", "typescript",
+          "json", "yaml", "css", "go", "dockerfile",
+        },
+        callback = function()
+          vim.treesitter.start()
+        end,
+      })
+    end,
   },
 }
