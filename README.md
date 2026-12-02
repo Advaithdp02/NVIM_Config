@@ -10,7 +10,8 @@ lua/
 ├── config/
 │   ├── options.lua    # Editor options
 │   ├── keybinds.lua   # Global keymaps
-│   └── lazy.lua       # Plugin manager bootstrap
+│   ├── lazy.lua       # Plugin manager bootstrap
+│   └── worktree.lua   # Git worktree review (<leader>gw / <leader>gd)
 └── plugins/           # Per-plugin configs (auto-loaded)
 ```
 
@@ -90,6 +91,8 @@ lua/
 | `n` | `<leader>hr` | Reset hunk |
 | `n` | `<leader>hp` | Preview hunk |
 | `n` | `<leader>gg` | Open LazyGit |
+| `n` | `<leader>gw` | Enter a git worktree (cwd + signs vs main + file picker) |
+| `n` | `<leader>gd` | Full diff of this worktree vs main |
 
 ### Flash
 

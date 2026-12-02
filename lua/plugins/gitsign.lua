@@ -1,8 +1,13 @@
 return {
   {
     "lewis6991/gitsigns.nvim",
-    event = "BufReadPre",
+    event = { "BufReadPre", "BufNewFile" },
     opts = {
+      signs = {
+        add = { text = "+" },
+        change = { text = "~" },
+        delete = { text = "_" },
+      },
       on_attach = function(bufnr)
         local gs = require("gitsigns")
         local map = function(mode, l, r, desc)
